@@ -1,103 +1,152 @@
-from turtle import Turtle, Screen, done
+import turtle
+import time
+import random
 
-width = 400
-height = width * 6 / 10
-initial_position = (-200, 300)
+screen = turtle.Screen()
+screen.title("Bangladesh Flag with Moving Clouds")
+screen.setup(900, 700)
+screen.bgcolor("#87CEEB")
 
+t = turtle.Turtle()
+t.speed(6)  # Visible speed
 
-screen = Screen()
-screen_width = 700
-screen_height = 750
-bkg_width = screen_width - 30
-bkg_height = screen_height - 30
-screen.setup(screen_width, screen_height)
-turtle = Turtle()
+# ground
+t.penup()
+t.goto(-450, -200)
+t.pendown()
+t.color("#228B22")
+t.begin_fill()
+t.forward(900)
+t.right(90)
+t.forward(200)
+t.right(90)
+t.forward(900)
+t.right(90)
+t.forward(200)
+t.right(90)
+t.end_fill()
 
-# draw ground
-turtle.pu()
-turtle.color("#003300", "#003300")
-turtle.setposition(-bkg_width/2, -bkg_height/2 + 150)
+# grass
+t.color("#006400")
+t.pensize(3)
+for x in range(-450, 451, 20):
+    t.penup()
+    t.goto(x, -200)
+    t.pendown()
+    t.setheading(90)
+    t.forward(random.randint(15, 35))
 
-turtle.begin_fill()
-turtle.pd()
-for _ in range(2):
-    turtle.forward(bkg_width)
-    turtle.right(90)
-    turtle.forward(150)
-    turtle.right(90)
-turtle.end_fill()
+# sun fix: set heading
+t.setheading(0)
+t.penup()
+t.goto(320, 220)
+t.pendown()
+t.color("#FFD700")
+t.begin_fill()
+t.circle(40)
+t.end_fill()
 
-# draw sky
-turtle.color("#34c3eb")
-turtle.begin_fill()
-for _ in range(2):
-    turtle.forward(bkg_width)
-    turtle.left(90)
-    turtle.forward(bkg_height - 150)
-    turtle.left(90)
-turtle.end_fill()
+t.pensize(3)
+for i in range(12):
+    t.penup()
+    t.goto(320, 260)
+    t.setheading(i * 30)
+    t.forward(50)
+    t.pendown()
+    t.forward(20)
 
-# go to stick drawing position\
-turtle.color("black", "black")
-turtle.penup()
-turtle.setposition(*initial_position)
-turtle.left(90)
+# pole
+t.penup()
+t.goto(-100, -250)
+t.pendown()
+t.color("#8B4513")
+t.pensize(10)
+t.setheading(90)
+t.forward(450)
+t.penup()
+t.forward(10)
+t.dot(20, "gold")
 
-# draw stick
-turtle.begin_fill()
-turtle.pd()
-for _ in range(2):
-    turtle.left(90)
-    turtle.forward(height/30)
-    turtle.left(90)
-    turtle.forward(width + height - 50)
-turtle.end_fill()
-turtle.pu()
+# green part
+t.goto(-95, 190)
+t.setheading(0)
+t.pendown()
+t.color("#006A4E")
+t.begin_fill()
+t.forward(300)
+t.right(90)
+t.forward(180)
+t.right(90)
+t.forward(300)
+t.right(90)
+t.forward(180)
+t.right(90)
+t.end_fill()
 
-# Move to rect drawing position
-turtle.right(180)
-turtle.forward(height/50)
-turtle.left(90)
-turtle.forward(1)
+# red circle
+t.penup()
+t.goto(40, 40)
+t.pendown()
+t.color("#F42A41")
+t.begin_fill()
+t.circle(60)
+t.end_fill()
 
-# Draw green rect
-turtle.color("#006747", "#006747")
-turtle.pendown()
+t.hideturtle()  # Hide after drawing
 
-# draw rect
-turtle.begin_fill()
-for i in range(2):
-    turtle.forward(width)
-    turtle.right(90)
-    turtle.forward(height)
-    turtle.right(90)
-turtle.end_fill()
+# clouds
+c1 = turtle.Turtle()
+c1.shape("circle")
+c1.shapesize(2, 4)
+c1.color("white")
+c1.penup()
+c1.goto(-300, 250)
 
-turtle.penup()
-turtle.color("#DA291C", "#DA291C")
+c2 = turtle.Turtle()
+c2.shape("circle")
+c2.shapesize(2, 4)
+c2.color("white")
+c2.penup()
+c2.goto(-100, 200)
 
-# go to circle drawing position
-turtle.forward(width * 45 / 100)
-turtle.right(90)
-turtle.forward(height / 6)
-turtle.right(90)
+c3 = turtle.Turtle()
+c3.shape("circle")
+c3.shapesize(2, 4)
+c3.color("white")
+c3.penup()
+c3.goto(100, 270)
 
-# draw circle
-turtle.pendown()
-turtle.begin_fill()
-turtle.circle(width * 2 / 10)
-turtle.end_fill()
+screen.tracer(0)  # No anim for clouds
 
-# go to right edge
-turtle.color("black", "black")
-turtle.pu()
-turtle.forward(width * 45 / 100)
-turtle.right(90)
-turtle.forward(height / 6 + height/50)
+print("Animation running... Close window to stop.")
 
-turtle.hideturtle()
+while True:
+    try:
+        # cloud 1
+        x = c1.xcor() + 0.5
+        y = c1.ycor()
+        if x > 500:
+            x = -500
+            y = random.randint(150, 300)
+        c1.goto(x, y)
 
+        # cloud 2
+        x = c2.xcor() + 0.3
+        y = c2.ycor()
+        if x > 500:
+            x = -500
+            y = random.randint(150, 300)
+        c2.goto(x, y)
 
-done()
+        # cloud 3
+        x = c3.xcor() + 0.6
+        y = c3.ycor()
+        if x > 500:
+            x = -500
+            y = random.randint(150, 300)
+        c3.goto(x, y)
 
-
+        screen.update()
+        time.sleep(0.01)
+    except:
+        break
